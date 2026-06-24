@@ -1,0 +1,308 @@
+/* ============================================================
+   Sul Mineira — sistema de diseño
+   Display: Fraunces (serif, trayectoria) · Body: IBM Plex Sans
+   Labels/eyebrows: IBM Plex Mono (vibe manifiesto aduanero)
+   Marca: rojo #E02018 · carbón #383830
+   ============================================================ */
+
+@import '@fontsource-variable/fraunces';
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-mono/500.css';
+
+:root {
+  /* Paleta */
+  --red: #e02018;
+  --red-deep: #b3140d;
+  --charcoal: #383830;
+  --ink: #211f1a;
+  --gray: #686868;
+  --gray-light: #c8c8c8;
+  --line: #e7e4df;
+  --paper: #f7f5f1;
+  --white: #ffffff;
+
+  /* Tipografía */
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Medidas */
+  --maxw: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 76px;
+  --radius: 4px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 540;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2.3rem, 5.5vw, 3.9rem); }
+h2 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); }
+h3 { font-size: 1.25rem; }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--red); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+/* Eyebrow: etiqueta mono mayúscula, la firma del sitio */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1.1rem;
+}
+.eyebrow::before {
+  content: '';
+  width: 26px;
+  height: 2px;
+  background: var(--red);
+  display: inline-block;
+}
+
+/* Skip link accesible */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.6rem 1rem;
+  z-index: 200;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+  height: var(--header-h);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  width: 12px; height: 22px;
+  background: var(--red);
+  transform: skewX(-12deg);
+  display: inline-block;
+}
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: -0.02em;
+}
+.brand-accent { color: var(--red); }
+
+.main-nav {
+  display: flex;
+  gap: 1.6rem;
+  margin-left: auto;
+}
+.nav-link {
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  text-decoration: none;
+  padding: 0.3rem 0;
+  border-bottom: 2px solid transparent;
+}
+.nav-link:hover { color: var(--red); text-decoration: none; }
+.nav-link.active { border-bottom-color: var(--red); color: var(--ink); }
+
+.header-actions { display: flex; align-items: center; gap: 0.9rem; }
+
+.btn-cta {
+  background: var(--red);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn-cta:hover { background: var(--red-deep); text-decoration: none; }
+
+.lang-switch {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  border: 1px solid var(--gray-light);
+  border-radius: var(--radius);
+  padding: 0.42rem 0.6rem;
+  text-decoration: none;
+}
+.lang-switch:hover { border-color: var(--red); color: var(--red); text-decoration: none; }
+
+.nav-toggle { display: none; }
+
+/* Mobile nav */
+.mobile-nav { display: none; }
+
+@media (max-width: 900px) {
+  .main-nav, .btn-cta { display: none; }
+  .nav-toggle {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 42px; height: 42px; background: none; border: none; cursor: pointer;
+    margin-left: auto;
+  }
+  .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); transition: 0.2s; }
+  .header-actions { margin-left: auto; }
+  .mobile-nav {
+    display: flex; flex-direction: column;
+    max-height: 0; overflow: hidden;
+    background: var(--white); border-bottom: 1px solid var(--line);
+    transition: max-height 0.28s ease;
+  }
+  .nav-open .mobile-nav { max-height: 70vh; }
+  .mobile-link {
+    padding: 0.95rem var(--gutter);
+    color: var(--ink); font-weight: 500; text-decoration: none;
+    border-top: 1px solid var(--line);
+  }
+  .mobile-cta { color: var(--red); }
+}
+
+/* ---------- Page shell ---------- */
+.page-head {
+  padding: clamp(3rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+}
+.page-head .lede {
+  font-size: 1.2rem;
+  color: var(--gray);
+  max-width: 60ch;
+  margin: 0;
+}
+.page-body { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.placeholder-note {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gray);
+  background: var(--paper);
+  border: 1px dashed var(--gray-light);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  max-width: 60ch;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--charcoal);
+  color: #d9d6cf;
+  margin-top: 4rem;
+}
+.footer-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(3rem, 6vw, 4.5rem) var(--gutter) 2.5rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.6fr;
+  gap: 2.5rem;
+}
+.site-footer .brand-name { color: var(--white); font-size: 1.5rem; }
+.footer-tagline { color: #b6b2a8; margin: 0.8rem 0 1rem; max-width: 32ch; }
+.footer-social {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  color: #d9d6cf; text-transform: uppercase;
+}
+.footer-nav { display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-nav a { color: #d9d6cf; font-size: 0.95rem; text-decoration: none; }
+.footer-nav a:hover { color: var(--white); }
+.footer-h {
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase; color: #8f8b80;
+  margin: 0 0 1rem;
+}
+.footer-offices ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.footer-offices li { display: flex; flex-direction: column; font-size: 0.85rem; line-height: 1.4; }
+.office-name { color: var(--white); font-weight: 600; }
+.office-role { color: var(--red); font-size: 0.74rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; }
+.office-line { color: #aaa69c; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 1.3rem var(--gutter);
+  text-align: center; font-size: 0.8rem; color: #8f8b80;
+  max-width: var(--maxw); margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+/* ---------- WhatsApp FAB ---------- */
+.whatsapp-fab {
+  position: fixed;
+  right: 1.2rem; bottom: 1.2rem;
+  width: 56px; height: 56px;
+  background: #25d366; color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+  z-index: 90;
+}
+.whatsapp-fab:hover { text-decoration: none; transform: translateY(-2px); transition: 0.15s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

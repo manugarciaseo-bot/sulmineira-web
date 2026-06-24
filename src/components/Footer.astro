@@ -1,0 +1,54 @@
+---
+import { routes, type Lang } from '../i18n/routes';
+import { t } from '../i18n/ui';
+import { business, offices } from '../site.config';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const tr = t(lang);
+const r = (key: string) => routes.find((x) => x.key === key)![lang];
+const year = new Date().getFullYear();
+
+const navItems = [
+  { href: r('empresa'), label: tr.nav.empresa },
+  { href: r('servicios'), label: tr.nav.servicios },
+  { href: r('exportacion'), label: tr.nav.exportacion },
+  { href: r('despachante'), label: tr.nav.despachante },
+  { href: r('blog'), label: tr.nav.blog },
+  { href: r('contacto'), label: tr.nav.contacto },
+];
+---
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">Sul<span class="brand-accent">Mineira</span></span>
+      <p class="footer-tagline">{tr.footer.tagline}</p>
+      <a href={business.linkedin} class="footer-social" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <nav class="footer-nav" aria-label={lang === 'es' ? 'Navegación de pie' : 'Footer navigation'}>
+      {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+
+    <div class="footer-offices">
+      <h2 class="footer-h">{tr.footer.offices}</h2>
+      <ul>
+        {offices.map((o) => (
+          <li>
+            <span class="office-name">{o.name}</span>
+            {o.role && <span class="office-role">{o.role}</span>}
+            {o.address && <span class="office-line">{o.address}</span>}
+            {o.contact && <span class="office-line">{o.contact}</span>}
+            {o.phones && o.phones.length > 0 && <span class="office-line">{o.phones[0]}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>&copy; {year} {business.legalName}. {tr.footer.rights}</span>
+  </div>
+</footer>

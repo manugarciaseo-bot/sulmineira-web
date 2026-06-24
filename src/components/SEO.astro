@@ -1,0 +1,83 @@
+---
+import { SITE_URL, business } from '../site.config';
+import { routes, type Lang } from '../i18n/routes';
+import { getCopy } from '../i18n/content';
+
+interface Props {
+  pageKey: string;
+  lang: Lang;
+  image?: string;
+}
+
+const { pageKey, lang, image = '/og-default.jpg' } = Astro.props;
+
+const route = routes.find((r) => r.key === pageKey);
+if (!route) {
+  throw new Error(`SEO: no existe ruta para la clave "${pageKey}"`);
+}
+
+const copy = getCopy(pageKey, lang);
+
+// URL canónica = la propia página en su idioma (canonical a sí mismo).
+const canonical = SITE_URL + route[lang];
+
+// Alternates hreflang: ES, EN y x-default (apunta a ES).
+const alternates = [
+  { hreflang: 'es-AR', href: SITE_URL + route.es },
+  { hreflang: 'en', href: SITE_URL + route.en },
+  { hreflang: 'x-default', href: SITE_URL + route.es },
+];
+
+const ogLocale = lang === 'es' ? 'es_AR' : 'en_US';
+const ogImage = image.startsWith('http') ? image : SITE_URL + image;
+
+// JSON-LD: Organization / despachante de aduana, con datos reales.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: business.legalName,
+  alternateName: business.name,
+  url: SITE_URL,
+  foundingDate: String(business.foundedYear),
+  sameAs: [business.linkedin],
+  email: business.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.hq.street,
+    addressLocality: business.hq.city,
+    addressRegion: business.hq.region,
+    postalCode: business.hq.postalCode,
+    addressCountry: business.hq.country,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: business.hq.phones[0],
+    contactType: 'customer service',
+    areaServed: ['AR', 'CL', 'RU'],
+    availableLanguage: ['Spanish', 'English'],
+  },
+  areaServed: ['Mendoza', 'San Juan', 'La Rioja', 'Buenos Aires', 'Chile', 'Rusia'],
+};
+---
+<title>{copy.title}</title>
+<meta name="description" content={copy.description} />
+<link rel="canonical" href={canonical} />
+
+{alternates.map((a) => (
+  <link rel="alternate" hreflang={a.hreflang} href={a.href} />
+))}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={business.name} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:title" content={copy.title} />
+<meta property="og:description" content={copy.description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={copy.title} />
+<meta name="twitter:description" content={copy.description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
